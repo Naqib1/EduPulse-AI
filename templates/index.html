@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>EduPulse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header><h1>🎓 EduPulse AI</h1><p>Autonomous Multi-Agent Learning System</p></header>
+        <div class="search-card">
+            <input id="topic" type="text" placeholder="Enter topic...">
+            <button class="btn btn-primary" onclick="start()">Generate Roadmap</button>
+        </div>
+        <div id="loader" class="loader"></div>
+        <div id="roadmap-section" class="card" style="display:none;">
+            <h2>📍 Roadmap</h2><div id="roadmapContent"></div>
+            <button id="quiz-btn" class="btn btn-quiz" onclick="getQuiz()">Generate Assessment</button>
+        </div>
+        <div id="quiz-section" class="card" style="display:none;"><h2>📝 Quiz</h2><div id="quizContent"></div></div>
+    </div>
+
+    <script>
+        function type(text, elId) {
+            let i = 0; const el = document.getElementById(elId); el.innerHTML = "";
+            function run() { if(i<text.length) { el.innerHTML += text[i++]; setTimeout(run, 5); } } run();
+        }
+
+        async function start() {
+            const t = document.getElementById('topic').value; if(!t) return;
+            document.getElementById('loader').style.display='block';
+            const res = await fetch('/generate_roadmap', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({topic:t})});
+            const d = await res.json();
+            document.getElementById('loader').style.display='none';
+            document.getElementById('roadmap-section').style.display='block';
+            type(d.roadmap, 'roadmapContent');
+            document.getElementById('quiz-btn').style.display='block';
+        }
+
+        async function getQuiz() {
+    document.getElementById('loader').style.display = 'block';
+    const res = await fetch('/generate_quiz', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    const d = await res.json();
+    document.getElementById('loader').style.display = 'none';
+
+    if (d.status === "success" && d.quiz.questions) {
+        const cont = document.getElementById('quizContent');
+        cont.innerHTML = "";
+        document.getElementById('quiz-section').style.display = 'block';
+
+        // عرض الـ 10 أسئلة الحقيقية
+        d.quiz.questions.forEach((q, i) => {
+            const correctAns = q.answer || q.correct_answer;
+            // التأكد إن الـ options مصفوفة
+            const options = Array.isArray(q.options) ? q.options : Object.values(q.options);
+
+            cont.innerHTML += `
+                <div class="quiz-item">
+                    <p><strong>${i + 1}. ${q.question}</strong></p>
+                    <div class="options-grid" id="q-${i}">
+                        ${options.map((o, idx) => {
+                            const letter = String.fromCharCode(65 + idx);
+                            return `<div class="opt" onclick="check(this, '${letter}', '${correctAns}', ${i})">${letter}. ${o}</div>`;
+                        }).join('')}
+                    </div>
+                    <details id="det-${i}">
+                        <summary style="color:#4ade80; cursor:pointer;">Explanation</summary>
+                        <div class="ans-box">
+                            <strong>Correct Answer: ${correctAns}</strong><br>
+                            <small>${q.explanation || 'No explanation available.'}</small>
+                        </div>
+                    </details>
+                </div>`;
+        });
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    } else {
+        alert("Wait a few more seconds, the AI is still writing the 10 questions!");
+    }
+}
+
+        function check(el, choice, correct, qIdx) {
+            const grid = document.getElementById(`q-${qIdx}`);
+            if(grid.classList.contains('answered')) return;
+            grid.classList.add('answered');
+            const correctL = correct.trim().charAt(0).toUpperCase();
+            if(choice === correctL) el.classList.add('correct');
+            else el.classList.add('wrong');
+            document.getElementById(`det-${qIdx}`).open = true;
+        }
+    </script>
+</body>
+</html>
