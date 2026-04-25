@@ -15,8 +15,8 @@ def roadmap():
     if not topic:
         return jsonify({"status": "error", "message": "Topic is required"}), 400
 
-    if os.path.exists("quiz.json"): os.remove("quiz.json")
-    if os.path.exists("roadmap.json"): os.remove("roadmap.json")
+    if os.path.exists("/tmp/quiz.json"): os.remove("quiz.json")
+    if os.path.exists("/tmp/roadmap.json"): os.remove("roadmap.json")
 
     initial_input = {
         "messages": [HumanMessage(content=topic)],
@@ -25,7 +25,7 @@ def roadmap():
     }
     try:
         EduPulse_agent.invoke(initial_input)
-        if not os.path.exists("roadmap.json"):
+        if not os.path.exists("/tmp/roadmap.json"):
             return jsonify({"status": "error", "message": "Roadmap file was not generated"}), 500
         with open("roadmap.json", "r", encoding="utf-8") as f:
             return jsonify({"status": "success", "roadmap": f.read()})
@@ -35,7 +35,7 @@ def roadmap():
 
 @app.route('/generate_quiz', methods=['POST'])
 def quiz():
-    quiz_path = "quiz.json"
+    quiz_path = "/tmp/quiz.json"
     if not os.path.exists(quiz_path):
         return jsonify({"status": "error", "message": "Quiz not generated yet."}), 404
     try:
