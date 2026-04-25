@@ -20,7 +20,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Hugging Face Spaces بتستخدم بورت 7860 بشكل افتراضي
+# تأكد إن البورت هو 7860 عشان Hugging Face
 EXPOSE 7860
+
+# السكريبت المعدل
+CMD sh -c "ollama serve & sleep 10 && ollama run mistral && python main_flask.py"
 
 CMD ["python", "main_flask.py"]
 
@@ -29,4 +33,3 @@ CMD ["python", "main_flask.py"]
 # 2. الانتظار ثواني لضمان عمل السيرفر
 # 3. تحميل الموديل (mistral كمثال، غيره للموديل اللي شغال بيه)
 # 4. تشغيل تطبيق Flask
-CMD ollama serve & sleep 5 && ollama run mistral && python app.py
