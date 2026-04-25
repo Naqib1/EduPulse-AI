@@ -136,7 +136,7 @@ def architect_node(state: AgentState):
         scout_instructions = match.group(1).strip()
     
     # الحفظ يتم هنا داخل النود لضمان الاستقرار
-    with open("roadmap.json", "w", encoding="utf-8") as f:
+    with open("/tmp/roadmap.json", "w", encoding="utf-8") as f:
         f.write(last_msg)
         
     return {"messages": state["messages"], "roadmap_data": scout_instructions}
@@ -174,7 +174,7 @@ def officer_node(state: AgentState):
         if json_match:
             parsed_json = json.loads(json_match.group())
             if "questions" in parsed_json and len(parsed_json["questions"]) > 0:
-                with open("quiz.json", "w", encoding="utf-8") as f:
+                with open("/tmp/quiz.json", "w", encoding="utf-8") as f:
                     json.dump(parsed_json, f, indent=4, ensure_ascii=False)
             else:
                 raise ValueError("Empty questions list")
