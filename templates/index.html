@@ -1,91 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><title>EduPulse AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPulse AI | Smart Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="container">
-        <header><h1>🎓 EduPulse AI</h1><p>Autonomous Multi-Agent Learning System</p></header>
-        <div class="search-card">
-            <input id="topic" type="text" placeholder="Enter topic...">
-            <button class="btn btn-primary" onclick="start()">Generate Roadmap</button>
+<body class="bg-[#0f172a] text-slate-200 font-['Inter']">
+
+    <div class="container mx-auto max-w-4xl px-4 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 mb-2">
+                🎓 EduPulse AI
+            </h1>
+            <p class="text-slate-400 text-lg">Autonomous Multi-Agent Learning System</p>
+        </header>
+
+        <div class="bg-[#1e293b] p-8 rounded-2xl shadow-2xl border border-slate-700/50 backdrop-blur-sm">
+            <div class="flex flex-col md:flex-row gap-4">
+                <input id="topic" type="text" 
+                    class="flex-1 bg-[#0f172a] border border-slate-600 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 transition-all text-white"
+                    placeholder="What do you want to master today?">
+                <button onclick="start()" 
+                    class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl transition-all transform hover:scale-105">
+                    Generate Roadmap
+                </button>
+            </div>
         </div>
-        <div id="loader" class="loader"></div>
-        <div id="roadmap-section" class="card" style="display:none;">
-            <h2>📍 Roadmap</h2><div id="roadmapContent"></div>
-            <button id="quiz-btn" class="btn btn-quiz" onclick="getQuiz()">Generate Assessment</button>
+
+        <div id="loader-container" class="mt-8 text-center" style="display:none;">
+            <div class="loader mx-auto mb-4"></div>
+            <p id="status-msg" class="text-emerald-400 font-medium animate-pulse"></p>
         </div>
-        <div id="quiz-section" class="card" style="display:none;"><h2>📝 Quiz</h2><div id="quizContent"></div></div>
+
+        <section id="roadmap-section" class="mt-10" style="display:none;">
+            <div class="bg-[#1e293b] p-8 rounded-2xl border border-slate-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-blue-400">📍</span> Your Strategic Roadmap
+                </h2>
+                <div id="roadmapContent" class="prose prose-invert max-w-none text-slate-300 leading-relaxed italic"></div>
+                <button id="quiz-btn" onclick="getQuiz()" 
+                    class="mt-8 w-full bg-amber-500 hover:bg-amber-400 text-[#0f172a] font-black py-4 rounded-xl shadow-lg transition-all" 
+                    style="display:none;">
+                    🚀 Take Knowledge Assessment
+                </button>
+            </div>
+        </section>
+
+        <section id="quiz-section" class="mt-10 mb-20" style="display:none;">
+            <div class="bg-[#1e293b] p-8 rounded-2xl border border-slate-700">
+                <h2 class="text-2xl font-bold mb-8 text-center underline decoration-amber-500 decoration-4 underline-offset-8">
+                    📝 Knowledge Assessment
+                </h2>
+                <div id="quizContent" class="space-y-8"></div>
+            </div>
+        </section>
     </div>
 
-    <script>
-        function type(text, elId) {
-            let i = 0; const el = document.getElementById(elId); el.innerHTML = "";
-            function run() { if(i<text.length) { el.innerHTML += text[i++]; setTimeout(run, 5); } } run();
-        }
-
-        async function start() {
-            const t = document.getElementById('topic').value; if(!t) return;
-            document.getElementById('loader').style.display='block';
-            const res = await fetch('/generate_roadmap', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({topic:t})});
-            const d = await res.json();
-            document.getElementById('loader').style.display='none';
-            document.getElementById('roadmap-section').style.display='block';
-            type(d.roadmap, 'roadmapContent');
-            document.getElementById('quiz-btn').style.display='block';
-        }
-
-        async function getQuiz() {
-    document.getElementById('loader').style.display = 'block';
-    const res = await fetch('/generate_quiz', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
-    const d = await res.json();
-    document.getElementById('loader').style.display = 'none';
-
-    if (d.status === "success" && d.quiz.questions) {
-        const cont = document.getElementById('quizContent');
-        cont.innerHTML = "";
-        document.getElementById('quiz-section').style.display = 'block';
-
-        // عرض الـ 10 أسئلة الحقيقية
-        d.quiz.questions.forEach((q, i) => {
-            const correctAns = q.answer || q.correct_answer;
-            // التأكد إن الـ options مصفوفة
-            const options = Array.isArray(q.options) ? q.options : Object.values(q.options);
-
-            cont.innerHTML += `
-                <div class="quiz-item">
-                    <p><strong>${i + 1}. ${q.question}</strong></p>
-                    <div class="options-grid" id="q-${i}">
-                        ${options.map((o, idx) => {
-                            const letter = String.fromCharCode(65 + idx);
-                            return `<div class="opt" onclick="check(this, '${letter}', '${correctAns}', ${i})">${letter}. ${o}</div>`;
-                        }).join('')}
-                    </div>
-                    <details id="det-${i}">
-                        <summary style="color:#4ade80; cursor:pointer;">Explanation</summary>
-                        <div class="ans-box">
-                            <strong>Correct Answer: ${correctAns}</strong><br>
-                            <small>${q.explanation || 'No explanation available.'}</small>
-                        </div>
-                    </details>
-                </div>`;
-        });
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    } else {
-        alert("Wait a few more seconds, the AI is still writing the 10 questions!");
-    }
-}
-
-        function check(el, choice, correct, qIdx) {
-            const grid = document.getElementById(`q-${qIdx}`);
-            if(grid.classList.contains('answered')) return;
-            grid.classList.add('answered');
-            const correctL = correct.trim().charAt(0).toUpperCase();
-            if(choice === correctL) el.classList.add('correct');
-            else el.classList.add('wrong');
-            document.getElementById(`det-${qIdx}`).open = true;
-        }
-    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

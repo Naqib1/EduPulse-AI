@@ -1,0 +1,114 @@
+{
+    "questions": [
+        {
+            "question": "What is the primary role of a Data Scientist?",
+            "options": [
+                "A) Data Analyst",
+                "B) Data Engineer",
+                "C) Business Analyst",
+                "D) Extracting insights from data"
+            ],
+            "correct_answer": "D",
+            "explanation": "A Data Scientist's primary role is to extract insights and knowledge from data to inform business decisions."
+        },
+        {
+            "question": "Which of the following skills is essential for a Data Scientist?",
+            "options": [
+                "A) Programming skills",
+                "B) Data visualization skills",
+                "C) Statistical knowledge",
+                "D) All of the above"
+            ],
+            "correct_answer": "D",
+            "explanation": "A Data Scientist requires a combination of programming skills, data visualization skills, and statistical knowledge to perform their job effectively."
+        },
+        {
+            "question": "What is the purpose of data preprocessing in Data Science?",
+            "options": [
+                "A) To collect data",
+                "B) To clean and transform data",
+                "C) To visualize data",
+                "D) To model data"
+            ],
+            "correct_answer": "B",
+            "explanation": "Data preprocessing is a crucial step in Data Science that involves cleaning and transforming raw data into a usable format for analysis."
+        },
+        {
+            "question": "Which machine learning algorithm is commonly used for classification problems?",
+            "options": [
+                "A) Linear Regression",
+                "B) Logistic Regression",
+                "C) Decision Trees",
+                "D) Clustering"
+            ],
+            "correct_answer": "B",
+            "explanation": "Logistic Regression is a popular machine learning algorithm used for classification problems, where the target variable is categorical."
+        },
+        {
+            "question": "What is the difference between supervised and unsupervised learning?",
+            "options": [
+                "A) Supervised learning uses labeled data, while unsupervised learning uses unlabeled data",
+                "B) Supervised learning uses unlabeled data, while unsupervised learning uses labeled data",
+                "C) Supervised learning is used for regression problems, while unsupervised learning is used for classification problems",
+                "D) Supervised learning is used for classification problems, while unsupervised learning is used for regression problems"
+            ],
+            "correct_answer": "A",
+            "explanation": "Supervised learning uses labeled data to train models, while unsupervised learning uses unlabeled data to identify patterns and relationships."
+        },
+        {
+            "question": "What is the purpose of cross-validation in machine learning?",
+            "options": [
+                "A) To evaluate model performance on unseen data",
+                "B) To train a model on the entire dataset",
+                "C) To select the best features for a model",
+                "D) To tune hyperparameters"
+            ],
+            "correct_answer": "A",
+            "explanation": "Cross-validation is a technique used to evaluate the performance of a machine learning model on unseen data, helping to prevent overfitting."
+        },
+        {
+            "question": "Which of the following is a type of data visualization?",
+            "options": [
+                "A) Bar chart",
+                "B) Histogram",
+                "C) Scatter plot",
+                "D) All of the above"
+            ],
+            "correct_answer": "D",
+            "explanation": "Bar charts, histograms, and scatter plots are all types of data visualization used to communicate insights and patterns in data."
+        },
+        {
+            "question": "What is the role of a Data Scientist in a business organization?",
+            "options": [
+                "A) To make business decisions",
+                "B) To provide data-driven insights",
+                "C) To manage data infrastructure",
+                "D) To develop business strategy"
+            ],
+            "correct_answer": "B",
+            "explanation": "A Data Scientist's role in a business organization is to provide data-driven insights that inform business decisions and drive strategic outcomes."
+        },
+        {
+            "question": "Which programming language is commonly used in Data Science?",
+            "options": [
+                "A) Python",
+                "B) R",
+                "C) SQL",
+                "D) All of the above"
+            ],
+            "correct_answer": "D",
+            "explanation": "Python, R, and SQL are all popular programming languages used in Data Science for data analysis, modeling, and visualization."
+        },
+        {
+            "question": "What is the importance of communicating results in Data Science?",
+            "options": [
+                "A) To impress stakeholders",
+                "B) To inform business decisions",
+                "C) To publish research",
+                "D) To share data"
+            ],
+            "correct_answer": "B",
+            "explanation": "Communicating results effectively is crucial in Data Science to inform business decisions and drive strategic outcomes."
+        }
+    ]
+}

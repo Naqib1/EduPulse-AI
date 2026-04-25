@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     log_file: str 
     tavily_api_key: str
     ollama_model: str
+    groq_api_key: str
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
     
@@ -23,7 +24,7 @@ file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
 from langchain.agents import create_agent
-from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
 from langchain_tavily.tavily_search import TavilySearch
 from langchain_core.messages import HumanMessage, BaseMessage
 from langgraph.graph import StateGraph, END, add_messages
@@ -32,7 +33,7 @@ from langchain_core.tools import tool
 
 logger.info("Initializing Tools...")
 
-llm = ChatOllama(model=settings.ollama_model, temperature=0.2)
+llm = ChatGroq(model=settings.ollama_model, temperature=0.2, groq_api_key=settings.groq_api_key,max_tokens=2048)
 
 # تفعيل أداة استخراج المحتوى باستخدام BeautifulSoup
 @tool
@@ -56,7 +57,7 @@ def extract_page_content(url: str) -> str:
     except Exception as e:
         return f"Error extracting content from {url}: {str(e)}"
 
-search = TavilySearch(tavily_api_key=settings.tavily_api_key)
+search = TavilySearch(tavily_api_key=settings.tavily_api_key,max_results=3,include_images=False)
 
 logger.info("Creating states and agents...")
 
@@ -105,7 +106,7 @@ Handoff Constraint: At the end of your response, you MUST provide a clean list o
 # 3. Assessment Officer (يستخدم الـ Scraper لقرائة اللينكات، ويخرج JSON فقط)
 Assessment_Officer = create_agent(
     model=llm,
-    tools=[extract_page_content],
+    tools=[],
     system_prompt="""Role: Academic Evaluator.
 Goal: Create exactly 10 Multiple Choice Questions (MCQs) based on provided resources.
 Output Constraint: Your response MUST BE ONLY VALID JSON. 
@@ -138,29 +139,40 @@ def architect_node(state: AgentState):
     with open("roadmap.json", "w", encoding="utf-8") as f:
         f.write(last_msg)
         
-    return {"messages": response["messages"], "roadmap_data": scout_instructions}
+    return {"messages": state["messages"], "roadmap_data": scout_instructions}
 
 def scout_node(state: AgentState):
-    response = Resource_Scout.invoke(state)
+    # ✅ رسالة واحدة فقط - مش كل الـ history
+    scout_messages = [
+        HumanMessage(content=f"Search for free educational resources using these queries:\n{state['roadmap_data']}\n\nReturn URLs in <ASSESSMENT_LINKS> tags.")
+    ]
+    response = Resource_Scout.invoke({"messages": scout_messages})
     last_msg = response["messages"][-1].content
-    
-    # استخراج اللينكات للـ Officer
+
     assessment_links = ""
     match = re.search(r'<ASSESSMENT_LINKS>(.*?)</ASSESSMENT_LINKS>', last_msg, re.DOTALL)
     if match:
         assessment_links = match.group(1).strip()
-        
-    return {"messages": response["messages"], "resources_data": assessment_links}
+    else:
+        # fallback لو مفيش tags
+        urls = re.findall(r'https?://[^\s\)\]"\'<>]+', last_msg)
+        assessment_links = "\n".join(urls[:5])
 
+    return {"messages": state["messages"], "resources_data": assessment_links}
 def officer_node(state: AgentState):
-    response = Assessment_Officer.invoke(state)
+    # ✅ بس 3 URLs + رسالة isolated مش كل الـ state
+    topic = state["messages"][0].content
+    officer_messages = [
+        HumanMessage(content=f"Create 10 MCQ questions about: {topic}\nReturn ONLY JSON.")
+    ]
+    response = Assessment_Officer.invoke({"messages": officer_messages})
     content = response["messages"][-1].content
+
     try:
-        # البحث عن الـ JSON بشكل دقيق
-        json_match = re.search(r'\{.*\}', content, re.DOTALL)
+        clean_content = content.replace("```json", "").replace("```", "").strip()
+        json_match = re.search(r'\{.*\}', clean_content, re.DOTALL)
         if json_match:
             parsed_json = json.loads(json_match.group())
-            # التأكد إن فيه أسئلة فعلاً قبل الحفظ
             if "questions" in parsed_json and len(parsed_json["questions"]) > 0:
                 with open("quiz.json", "w", encoding="utf-8") as f:
                     json.dump(parsed_json, f, indent=4, ensure_ascii=False)
@@ -170,10 +182,10 @@ def officer_node(state: AgentState):
             raise ValueError("No JSON found in LLM response")
     except Exception as e:
         logger.error(f"Officer Error: {e}")
-        # كتابة هيكل فارغ لمنع الـ Frontend من الانهيار
         with open("quiz.json", "w", encoding="utf-8") as f:
             json.dump({"questions": []}, f)
-    return {"messages": response["messages"]}
+
+    return {"messages": state["messages"]}   
     
 # --- Graph Compilation ---
 graph = StateGraph(AgentState)
