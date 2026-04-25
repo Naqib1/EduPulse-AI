@@ -1,5 +1,5 @@
 # استخدام نسخة بايثون رسمية وخفيفة
-FROM python:3.10-slim
+FROM python:3.12-slim
 
 # تثبيت الأدوات الأساسية للنظام و Ollama
 RUN apt-get update && apt-get install -y curl zstd && rm -rf /var/lib/apt/lists/*
