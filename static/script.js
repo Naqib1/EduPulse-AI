@@ -2,9 +2,19 @@ const typeEffect = (text, elId) => {
     let i = 0;
     const el = document.getElementById(elId);
     el.innerHTML = "";
+    let buffer = "";
+    
     const timer = setInterval(() => {
         if (i < text.length) {
-            el.innerHTML += text.charAt(i);
+            buffer += text.charAt(i);
+            // Convert markdown to HTML on the fly
+            el.innerHTML = buffer
+                .replace(/### (.*?)(\n|$)/g, '<h3 class="text-xl font-bold text-amber-400 mt-4 mb-2">$1</h3>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+                .replace(/- (.*?)(\n|$)/g, '<li class="ml-4 text-slate-300 list-disc">$1</li>')
+                .replace(/\d\. (.*?)(\n|$)/g, '<li class="ml-4 text-slate-300 list-decimal">$1</li>')
+                .replace(/<SCOUT_INSTRUCTIONS>[\s\S]*?<\/SCOUT_INSTRUCTIONS>/g, '') // إخفاء الـ tags
+                .replace(/\n/g, '<br>');
             i++;
         } else {
             clearInterval(timer);
