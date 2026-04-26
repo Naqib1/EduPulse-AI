@@ -29,7 +29,8 @@ from langchain_tavily.tavily_search import TavilySearch
 from langchain_core.messages import HumanMessage, BaseMessage
 from langgraph.graph import StateGraph, END, add_messages
 from typing import TypedDict, Annotated
-from langchain_core.tools import tool
+from langchain_core.tools import tool ,StructuredTool
+from pydantic import BaseModel
 
 logger.info("Initializing Tools...")
 
@@ -57,7 +58,19 @@ def extract_page_content(url: str) -> str:
     except Exception as e:
         return f"Error extracting content from {url}: {str(e)}"
 
-search = TavilySearch(tavily_api_key=settings.tavily_api_key,max_results=3,include_images=False)
+class TavilyInput(BaseModel):
+    query: str
+    class Config:
+        extra = "forbid"
+
+_raw_search = TavilySearch(tavily_api_key=settings.tavily_api_key, max_results=3, include_images=False)
+
+search = StructuredTool.from_function(
+    func=lambda query: _raw_search.invoke({"query": query}),
+    name="tavily_search",
+    description="Search the web for educational resources. Input: search query string only.",
+    args_schema=TavilyInput,
+)
 
 logger.info("Creating states and agents...")
 
