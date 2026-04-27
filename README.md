@@ -8,4 +8,4 @@ app_port: 7860
 pinned: false
 ---
 
-# EduPulse: AI-Powered Learning Roadmap & Assessment System
+# EduPulse: AI-Powered Learning Roadmap & Assessment System# EduPulse-AI
