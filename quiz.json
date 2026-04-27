@@ -1,114 +1,114 @@
 {
     "questions": [
         {
-            "question": "What is the primary role of a Data Scientist?",
+            "question": "What does CSS stand for?",
             "options": [
-                "A) Data Analyst",
-                "B) Data Engineer",
-                "C) Business Analyst",
-                "D) Extracting insights from data"
-            ],
-            "correct_answer": "D",
-            "explanation": "A Data Scientist's primary role is to extract insights and knowledge from data to inform business decisions."
-        },
-        {
-            "question": "Which of the following skills is essential for a Data Scientist?",
-            "options": [
-                "A) Programming skills",
-                "B) Data visualization skills",
-                "C) Statistical knowledge",
-                "D) All of the above"
-            ],
-            "correct_answer": "D",
-            "explanation": "A Data Scientist requires a combination of programming skills, data visualization skills, and statistical knowledge to perform their job effectively."
-        },
-        {
-            "question": "What is the purpose of data preprocessing in Data Science?",
-            "options": [
-                "A) To collect data",
-                "B) To clean and transform data",
-                "C) To visualize data",
-                "D) To model data"
-            ],
-            "correct_answer": "B",
-            "explanation": "Data preprocessing is a crucial step in Data Science that involves cleaning and transforming raw data into a usable format for analysis."
-        },
-        {
-            "question": "Which machine learning algorithm is commonly used for classification problems?",
-            "options": [
-                "A) Linear Regression",
-                "B) Logistic Regression",
-                "C) Decision Trees",
-                "D) Clustering"
-            ],
-            "correct_answer": "B",
-            "explanation": "Logistic Regression is a popular machine learning algorithm used for classification problems, where the target variable is categorical."
-        },
-        {
-            "question": "What is the difference between supervised and unsupervised learning?",
-            "options": [
-                "A) Supervised learning uses labeled data, while unsupervised learning uses unlabeled data",
-                "B) Supervised learning uses unlabeled data, while unsupervised learning uses labeled data",
-                "C) Supervised learning is used for regression problems, while unsupervised learning is used for classification problems",
-                "D) Supervised learning is used for classification problems, while unsupervised learning is used for regression problems"
+                "Cascading Style Sheets",
+                "Computer Style Sheets",
+                "Creative Style Sheets",
+                "Color Style Sheets"
             ],
             "correct_answer": "A",
-            "explanation": "Supervised learning uses labeled data to train models, while unsupervised learning uses unlabeled data to identify patterns and relationships."
+            "explanation": "CSS stands for Cascading Style Sheets, which is a styling language used for web development."
         },
         {
-            "question": "What is the purpose of cross-validation in machine learning?",
+            "question": "Which of the following is a popular front-end framework?",
             "options": [
-                "A) To evaluate model performance on unseen data",
-                "B) To train a model on the entire dataset",
-                "C) To select the best features for a model",
-                "D) To tune hyperparameters"
+                "React",
+                "Django",
+                "Ruby on Rails",
+                "Laravel"
             ],
             "correct_answer": "A",
-            "explanation": "Cross-validation is a technique used to evaluate the performance of a machine learning model on unseen data, helping to prevent overfitting."
+            "explanation": "React is a popular front-end framework used for building user interfaces and single-page applications."
         },
         {
-            "question": "Which of the following is a type of data visualization?",
+            "question": "What is the primary function of JavaScript in front-end development?",
             "options": [
-                "A) Bar chart",
-                "B) Histogram",
-                "C) Scatter plot",
-                "D) All of the above"
+                "To style web pages",
+                "To manage databases",
+                "To create interactive web pages",
+                "To handle server-side logic"
+            ],
+            "correct_answer": "C",
+            "explanation": "JavaScript is used to create interactive web pages, allowing for dynamic updates and user engagement."
+        },
+        {
+            "question": "What is the difference between HTTP and HTTPS?",
+            "options": [
+                "HTTP is used for local networks, while HTTPS is used for the internet",
+                "HTTP is secure, while HTTPS is not",
+                "HTTP is used for static content, while HTTPS is used for dynamic content",
+                "HTTP is unencrypted, while HTTPS is encrypted"
             ],
             "correct_answer": "D",
-            "explanation": "Bar charts, histograms, and scatter plots are all types of data visualization used to communicate insights and patterns in data."
+            "explanation": "HTTP (Hypertext Transfer Protocol) is an unencrypted protocol, while HTTPS (Hypertext Transfer Protocol Secure) is an encrypted protocol, providing a secure connection between the client and server."
         },
         {
-            "question": "What is the role of a Data Scientist in a business organization?",
+            "question": "What is a CSS preprocessor?",
             "options": [
-                "A) To make business decisions",
-                "B) To provide data-driven insights",
-                "C) To manage data infrastructure",
-                "D) To develop business strategy"
+                "A tool that compiles CSS code",
+                "A language that converts CSS code into another language",
+                "A tool that allows you to write more efficient CSS code",
+                "A framework that uses CSS for styling"
+            ],
+            "correct_answer": "C",
+            "explanation": "A CSS preprocessor, such as Sass or Less, allows you to write more efficient CSS code by providing features like variables, nesting, and functions."
+        },
+        {
+            "question": "What is the purpose of a Content Delivery Network (CDN)?",
+            "options": [
+                "To host web applications",
+                "To manage databases",
+                "To distribute static assets across multiple servers",
+                "To handle server-side logic"
+            ],
+            "correct_answer": "C",
+            "explanation": "A Content Delivery Network (CDN) is used to distribute static assets, such as images, scripts, and stylesheets, across multiple servers, reducing latency and improving page load times."
+        },
+        {
+            "question": "What is responsive web design?",
+            "options": [
+                "A design approach that focuses on desktop devices",
+                "A design approach that focuses on mobile devices",
+                "A design approach that allows web pages to adapt to different screen sizes and devices",
+                "A design approach that uses fixed-width layouts"
+            ],
+            "correct_answer": "C",
+            "explanation": "Responsive web design is an approach to web development that allows web pages to adapt to different screen sizes and devices, providing an optimal user experience across various platforms."
+        },
+        {
+            "question": "What is the purpose of semantic HTML?",
+            "options": [
+                "To add visual effects to web pages",
+                "To improve website accessibility and SEO",
+                "To create complex web applications",
+                "To manage databases"
             ],
             "correct_answer": "B",
-            "explanation": "A Data Scientist's role in a business organization is to provide data-driven insights that inform business decisions and drive strategic outcomes."
+            "explanation": "Semantic HTML is used to improve website accessibility and SEO by providing meaningful structure to web pages, making it easier for search engines and screen readers to understand the content."
         },
         {
-            "question": "Which programming language is commonly used in Data Science?",
+            "question": "What is a front-end build tool?",
             "options": [
-                "A) Python",
-                "B) R",
-                "C) SQL",
-                "D) All of the above"
-            ],
-            "correct_answer": "D",
-            "explanation": "Python, R, and SQL are all popular programming languages used in Data Science for data analysis, modeling, and visualization."
-        },
-        {
-            "question": "What is the importance of communicating results in Data Science?",
-            "options": [
-                "A) To impress stakeholders",
-                "B) To inform business decisions",
-                "C) To publish research",
-                "D) To share data"
+                "A tool that compiles backend code",
+                "A tool that optimizes and bundles front-end code",
+                "A tool that manages databases",
+                "A tool that handles server-side logic"
             ],
             "correct_answer": "B",
-            "explanation": "Communicating results effectively is crucial in Data Science to inform business decisions and drive strategic outcomes."
+            "explanation": "A front-end build tool, such as Webpack or Rollup, is used to optimize and bundle front-end code, making it more efficient and easier to manage."
+        },
+        {
+            "question": "What is the purpose of a package manager like npm or yarn?",
+            "options": [
+                "To manage databases",
+                "To handle server-side logic",
+                "To install and manage front-end dependencies",
+                "To create complex web applications"
+            ],
+            "correct_answer": "C",
+            "explanation": "A package manager like npm or yarn is used to install and manage front-end dependencies, making it easier to manage project dependencies and updates."
         }
     ]
 }
